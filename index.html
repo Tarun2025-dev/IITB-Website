@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Tarun Vikas</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+
+    <body>
+        <div class="row">
+            <div class="column left">
+                <div class="nav">
+                    <img src="Tarun_Vikas.jpeg" alt="My picture">
+                    <h1 class="title">Tarun Vikas</h1>
+                    <hr class="line">
+                    <ul class="items">    
+                        <li> <a href="#about"> About Me </a> </li>
+                        <li> <a href="#work"> Work Experience </a> </li>
+                        <li> <a href="#education"> Education </a></li>
+                        <li> <a href="#contact"> Connect with Me </a> </li>
+                    </ul>
+                    <div class="greeting" id="greeting">Hello</div>
+                </div>
+            </div>
+
+            <div class="column right">
+                <h2 class="title-2"> Hello All!</h2>
+                <div class="section" id="about">
+                    <h3 class="section-title">About Me</h3>
+                    <hr>
+                    <div class="intro">
+                        <p>Hi, all! Welcome to my page. I'm Tarun Vikas, a science enthusiast by heart, currently exploring advances in tech.</p>
+                        <p>
+                           My broad interests include Quantum Computing and Machine Learning, with recently starting to appreciate the impact of System Engineering.                            
+                        </p>
+                        <p>
+                           Like almost all, I did use python and C++ libraries for Machine Learning and beyond. But I now hope to contribute meaningfully to the development of libraries too, along with understanding real world (not just theoretical) constraints when bought into production. 
+                        </p>
+                        <p>
+                            When I'm not busy working or studying, you can find me do any of the following:
+                        </p>                  
+
+                            <ol>
+
+                                <li>Read a novel (currently in Agatha Christie's Hercule Poirot series)</li>
+                                <li>Hit gym (Old SAC gym not bad!)</li>
+                                <li>Plan in outing with friends (not frequently, but yes)</li>
+                                <li>Sleep if really bored (What's your bore escape?)</li>
+                            </ol>
+                            
+                    
+                        <p>
+                            If you have similar hobbies or have something to talk any interesting sci-tech phenomenon, let's meet!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section" id="work">
+                    <h3 class="section-title">Work Experience</h3>
+                    <hr>
+                    <div class="experience">
+
+
+                        <p><strong>Data Analyst, Enqubes</strong><br>
+                        <em>August 2025 - July 2026</em></p>
+                        <ol>
+                            <li>Explored using machine learning (tree-based mainly) methods for improving tabular data prediction.</li>
+                            <li>Improved the internal analysis tooling of Enqubes.</li>
+                        </ol>
+
+                        <p><strong>Project Assistant, IIT Madras</strong><br>
+                        <em>July 2024 - May 2025</em></p>
+                        <ol>
+                        <li>Worked on exploring methods to generate latent vectors for GANs used in anomaly detection, using parametrised quantum circuits. </li>                        
+                        <li> Worked in a team to explore solutions for Airline Passenger Reallocation problem using simulated annealing based methods. Got second in the challenge!</li>
+                        <li> Improved the speed of simulated annealing procedure for de-novo protein discovery by nearly 8 times using Google TPUs.</li>
+                        </ol>
+                        
+
+                        <p><strong>Key Technologies:</strong> Python, C++, GANs, CUDA, VBA</p>
+                    </div>
+                </div>
+
+                <div class="section" id="education">
+                    <h3 class="section-title">Education</h3>
+                    <hr>
+                    <div class="education">
+                        <p class="para">
+                            <strong>Indian Institute of Technology, Bombay</strong><br>
+                            Master of Technology (M.Tech), Computer Science<br>
+                            <em>July 2026 - Ongoing</em>
+                        </p>
+
+                        <p class="para">
+                            <strong>IIT, Patna</strong><br>
+                            Bachelor of Technology (B.Tech), Computer Engineering<br>                            
+                            <em>Nov 2020 – Apr 2024</em><br>
+                        </p>                        
+                    </div>
+                </div>
+                    
+
+                <div class="section" id="contact">
+                    <h3 class="section-title">Connect with me</h3>
+                    <hr>
+                    <p class="connect">Feel free to reach me through these!</p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/tarun-vikas-v-22ba6802"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="https://github.com/Tarun2021"><i class="fab fa-github fa-2x"></i></a>
+                        <a href="mailto:vtarunvikas@gmail.com"><i class="fas fa-envelope fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!--script for navigating through each section-->    
+<script>
+    const navLinks = document.querySelectorAll('.items a');
+    const sections = document.querySelectorAll('.section');
+
+    function showSection(id) {
+        sections.forEach(sec => sec.classList.remove('active'));
+        navLinks.forEach(link => link.classList.remove('active-link'));
+
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+
+        const activeLink = document.querySelector(`.items a[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active-link');
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const id = link.getAttribute('href').substring(1); // strips the '#'
+            showSection(id);
+        });
+    });
+
+    showSection('about');
+</script>
+
+<!--script for generating greetings in languages I can speak (not very fluently, but still)-->
+
+ <script>
+    const greetings = ["Hello", "नमस्ते","നമസ്കാരം","నమస్తే","안녕하세요","Hola"];
+    let i = 0;
+    const el = document.getElementById("greeting");
+
+    function cycleGreeting() {
+        el.classList.remove("show");
+        setTimeout(() => {
+            i = (i + 1) % greetings.length;
+            el.textContent = greetings[i];
+            el.classList.add("show");
+        }, 400);
+    }
+
+    el.classList.add("show");
+    setInterval(cycleGreeting, 2500);
+</script>
+
+    </body>
+
+</html>

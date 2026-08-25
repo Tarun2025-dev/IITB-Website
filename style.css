@@ -1,0 +1,246 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.row{
+    display: flex;
+    height: 100vh;
+}
+
+/* .column {
+    padding: 10px;
+} */
+
+
+.left {
+    padding-top: 3%;
+    padding-left: 2%;
+    padding-right: 2%;
+    width: 20%;
+    background: linear-gradient(90deg, #000000 0%, #ffffff 100%);
+}
+
+.nav{
+    display: block;
+    margin-left: 0;
+    position: relative;
+    z-index: 1;
+}
+
+ol{
+    padding-left:40px;
+}
+
+img {
+       width: 12vw;
+    height: 12vw;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 10px;
+    border: 2px solid #75390d;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(117, 57, 13, 0.4);
+}
+
+.section-title {
+    padding-bottom: 1%;
+    position: relative;
+    display: inline-block;
+}
+
+.section {
+    display: none;
+    padding-top: 3%;
+    padding-bottom: 2%;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.section.active {
+    display: block;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.items a{
+    text-decoration: none;
+    font-size: large;
+    color: whitesmoke;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.items a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: #75390d;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+.items a:hover {
+    color: #75390d;
+}
+
+.items a:hover::after {
+    width: 100%;
+    left: 0%;
+}
+
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 3px;
+    margin-top: 4px;
+    background: linear-gradient(90deg, #75390d, transparent);
+}
+
+.title{
+    margin: auto;
+    display: flex;
+    font-weight: bold;
+    font-size: 1.7em;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.line{
+    margin-top: 4%;
+    height: 2px;
+    border-color: black;
+    color: black;
+}
+
+.items{
+    list-style-type: none;
+    text-align: center;
+    padding-top: 8%;
+}
+
+.items li{
+    padding: 6% 0 0 ;
+}
+
+.items a{
+    text-decoration: none;
+    font-size: large;
+    color: whitesmoke;
+}
+
+.items a:hover{
+    color: #75390d;
+}
+.intro p{
+    padding-top: 1%;
+}
+
+.education .para{
+    padding-top: 2%;
+    padding-bottom: 1%;
+}
+
+.experience p{
+    padding-top: 2%;
+}
+
+.title-2{
+    font-weight: bold;
+    font-size: 1.7em;
+}
+
+.section{
+    padding-top: 3%;
+    padding-bottom: 2%;
+}
+
+.section-title{
+    padding-bottom: 1%;
+}
+
+.connect{
+    padding-top: 2%;
+    padding-bottom: 1%;
+}
+
+.section ul{
+    padding-left: 0;
+    list-style-type: none;
+}
+
+.section a{
+    text-decoration: none; 
+    margin-right: 3%;
+    color: inherit;            
+}
+
+
+.social-items{
+    padding-left: 0;
+    padding-bottom: 0;
+}
+
+.social-icons a {
+    display: inline-block;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-4px);
+    color: #75390d;
+}
+
+.greeting {
+    margin-top: 15%;
+    text-align: center;
+    font-size: 1.4em;
+    font-weight: 600;
+    color: whitesmoke;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.greeting.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.center {
+  text-align: center;
+  list-style-position: inside;
+}
+
+.right {
+    padding-top: 3%;
+    padding-left: 4%;
+    padding-right: 15%;
+    width: 80%;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23000000' fill-opacity='0.1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    overflow-y: auto;
+    font-size: 1em;
+    text-align: justify;
+    
+}
